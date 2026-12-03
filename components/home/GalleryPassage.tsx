@@ -44,6 +44,7 @@ export function GalleryPassage() {
       </div>
       <PortfolioScrollShowcase
         hideHeader
+        portfolioHref="/portfolio"
         excludeIds={HOME_GALLERY_EXCLUDE_IDS}
         excludeSrcs={[siteImages.hero, siteImages.aboutTeaser, siteImages.cta]}
       />

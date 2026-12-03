@@ -11,6 +11,10 @@
   --muted-foreground: #9a8f7e;
   --border: rgba(242, 236, 224, 0.1);
   --surface: #1a1512;
+  /* Gallery mount / plate labels (homepage) */
+  --ivory: 40 38% 95%;
+  --ink: 28 16% 10%;
+  --oxblood: 6 66% 38%;
 }
 
 @theme inline {
@@ -26,6 +30,68 @@
   --color-surface: var(--surface);
   --font-sans: var(--font-dm-sans);
   --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-dm-mono);
+}
+
+.font-label {
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* "View portfolio" wall label on Selected work plates */
+.plate-cta {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  background: hsl(var(--ivory));
+  color: hsl(var(--ink));
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.plate-cta svg {
+  color: hsl(var(--oxblood));
+}
+
+.plate:hover .plate-cta,
+.plate:focus-visible .plate-cta {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .plate .plate-cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .plate-cta {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-cta {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 html {
