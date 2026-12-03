@@ -44,3 +44,4 @@ next-env.d.ts
 /public/portfolio/
 
 # public/site-images/ is committed (deployable web assets)
+.ref-homepage-redesign/

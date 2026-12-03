@@ -23,11 +23,19 @@ const defaultTitle: ReactNode = (
   </>
 );
 
+/**
+ * Ivory editorial hero. Photograph sits in a gallery mount with Plate I
+ * caption in the mat’s lower margin so the image is fully visible.
+ */
 export function HomeHero({ eyebrow, title, subtitle }: HomeHeroProps) {
   const { desktop, mobile } = heroPhotos;
   const {
     props: { srcSet: desktopSrcSet },
-  } = getImageProps({ ...desktop, sizes: "(min-width: 768px) 84vw, 100vw", quality: 75 });
+  } = getImageProps({
+    ...desktop,
+    sizes: "(min-width: 768px) 84vw, 100vw",
+    quality: 75,
+  });
   const {
     props: { srcSet: mobileSrcSet, ...imgProps },
   } = getImageProps({ ...mobile, sizes: "100vw", quality: 75 });
@@ -37,7 +45,9 @@ export function HomeHero({ eyebrow, title, subtitle }: HomeHeroProps) {
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <div className="hero-rise flex items-center justify-between border-b border-ink/15 pt-8 pb-4 md:pt-12">
           <Label>{eyebrow}</Label>
-          <Label className="hidden sm:inline">Weddings &middot; Portraits &middot; Families &middot; Events</Label>
+          <Label className="hidden sm:inline">
+            Weddings &middot; Portraits &middot; Families &middot; Events
+          </Label>
         </div>
         <h1
           id="hero-title"
@@ -53,22 +63,29 @@ export function HomeHero({ eyebrow, title, subtitle }: HomeHeroProps) {
         </h1>
       </div>
 
-      <div className="relative mx-auto -mt-[4vw] max-w-[1600px] md:px-10">
-        <figure className="relative overflow-hidden md:ml-[16%]">
-          <picture className="block aspect-[2/3] overflow-hidden md:aspect-[16/9]">
-            <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
-            <source srcSet={mobileSrcSet} />
-            <img
-              {...imgProps}
-              alt={heroPhotos.alt}
-              fetchPriority="high"
-              loading="eager"
-              className="hero-settle h-full w-full object-cover object-[50%_60%]"
-            />
-          </picture>
-          <figcaption className="absolute bottom-0 left-0 max-w-[19rem] bg-ivory px-5 py-4 md:px-6 md:py-5">
+      <div className="relative mx-auto mt-6 max-w-[1600px] px-5 md:mt-4 md:px-10">
+        <figure
+          className="hero-mount relative border border-ink bg-ivory p-2.5 pb-0 md:ml-[16%] md:p-4 md:pb-0"
+          data-testid="hero-mount"
+        >
+          <div className="aspect-[2/3] overflow-hidden md:aspect-[3/2]">
+            <picture className="block h-full w-full">
+              <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
+              <source srcSet={mobileSrcSet} />
+              <img
+                {...imgProps}
+                alt={heroPhotos.alt}
+                fetchPriority="high"
+                loading="eager"
+                className="hero-settle h-full w-full object-cover object-[50%_60%]"
+              />
+            </picture>
+          </div>
+          <figcaption className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-5 md:py-5">
             <Label className="text-oxblood">Plate I</Label>
-            <p className="mt-1 font-serif text-lg leading-snug italic">{heroPhotos.caption}</p>
+            <p className="font-serif text-lg leading-snug italic">
+              {heroPhotos.caption}
+            </p>
           </figcaption>
         </figure>
       </div>
@@ -87,7 +104,10 @@ export function HomeHero({ eyebrow, title, subtitle }: HomeHeroProps) {
           >
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <EstimateButton />
-              <Link href="/portfolio" className="group inline-flex items-center gap-2 text-sm font-medium">
+              <Link
+                href="/portfolio"
+                className="group inline-flex items-center gap-2 text-sm font-medium"
+              >
                 <span className="link-line pb-1">Explore the portfolio</span>
                 <ArrowUpRight
                   className="h-4 w-4 text-oxblood transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -96,8 +116,8 @@ export function HomeHero({ eyebrow, title, subtitle }: HomeHeroProps) {
               </Link>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
-              Tell Lulu about your day. He reads every inquiry personally and confirms price and date by
-              email, usually within a day or two.
+              Tell Lulu about your day. He reads every inquiry personally and
+              confirms price and date by email, usually within a day or two.
             </p>
           </div>
         </div>
